@@ -1,0 +1,11 @@
+services:
+  insightly-fe:
+    container_name: insightly-fe
+    image: 10mcoder/insightly-fe:latest
+    build: 
+      context: .
+      args:
+        VITE_APP_MODE: ${VITE_APP_MODE:-development}
+    restart: always
+    ports:
+      - 9001:3000
