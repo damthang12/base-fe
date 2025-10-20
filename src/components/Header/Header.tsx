@@ -1,37 +1,36 @@
-import { useState } from 'react';
-import { Link, useLocation } from 'react-router';
-import { Menu } from 'lucide-react';
-import { cva } from 'class-variance-authority';
-import { RiCloseLine } from '@remixicon/react';
+import { useState } from "react";
+import { Link, useLocation } from "react-router";
+import { Menu } from "lucide-react";
+import { cva } from "class-variance-authority";
+import { RiCloseLine } from "@remixicon/react";
 
-import Setting from './Profile';
+import Setting from "./Profile";
 
-import LOGO from '@/assets/images/logo.png';
+import LOGO from "@/assets/images/u2u-token.png";
 import {
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuList,
-} from '@/components/ui/navigation-menu';
+} from "@/components/ui/navigation-menu";
 import {
   Sheet,
   SheetContent,
   SheetTitle,
   SheetTrigger,
-} from '@/components/ui/sheet';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-import { useUserProfile } from '@/hooks/useUserProfile';
-import { useResponsive } from '@/hooks/useResponsive';
+} from "@/components/ui/sheet";
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import { useUserProfile } from "@/hooks/useUserProfile";
 const navigation = [
   {
-    title: 'Home',
-    href: '/',
+    title: "Home",
+    href: "/",
   },
 ];
 
 const Logo = () => (
   <a href="/" rel="noreferrer" className="flex items-center">
-    <img src={LOGO} alt="Logo" className="h-[25px] w-[120px]" />
+    <img src={LOGO} alt="Logo" className="h-[40px] w-[40px]" />
   </a>
 );
 
@@ -51,8 +50,8 @@ const MobileNav = ({
       <SheetTrigger asChild>
         <Button
           className={cn(
-            'relative flex h-10 items-center justify-center rounded-none bg-transparent p-2 lg:hidden',
-            isOpen && 'bg-zinc-800/60'
+            "relative flex h-10 items-center justify-center rounded-none bg-transparent p-2 lg:hidden",
+            isOpen && "bg-zinc-800/60"
           )}
         >
           <div className="absolute top-0 -left-1 h-3 w-4 bg-zinc-950 [clip-path:polygon(0_0,100%_0,0_100%)]" />
@@ -76,15 +75,15 @@ const MobileNav = ({
 
         <nav className="mt-2 h-[calc(100svh-1rem)] overflow-y-auto px-3 pb-6">
           <ul className="space-y-1">
-            {navigation.map(item => (
+            {navigation.map((item) => (
               <li key={item.title}>
                 <Link
                   to={item.href}
                   onClick={() => onOpenChange(false)}
                   className={cn(
-                    'font-acromono block rounded-none px-3 py-3 text-sm text-zinc-400 uppercase',
-                    'hover:bg-zinc-900 hover:text-white',
-                    isActive(item.href) && 'bg-zinc-900 text-white'
+                    "font-acromono block rounded-none px-3 py-3 text-sm text-zinc-400 uppercase",
+                    "hover:bg-zinc-900 hover:text-white",
+                    isActive(item.href) && "bg-zinc-900 text-white"
                   )}
                 >
                   {item.title}
@@ -102,12 +101,12 @@ const DesktopNav = () => {
   const location = useLocation();
 
   const navItemStyle = cva(
-    'uppercase text-sm font-acromono  !rounded-none px-4 py-2 transition-colors  hover:text-white  focus:text-white hover:bg-zinc-800 data-[state=open]:hover:bg-zinc-800  data-[state=open]:text-white flex items-start justify-between gap-2 data-[state=open]:focus:bg-transparent data-[state=open]:bg-transparent focus:bg-transparent',
+    "uppercase text-sm font-acromono  !rounded-none px-4 py-2 transition-colors  hover:text-white  focus:text-white hover:bg-zinc-800 data-[state=open]:hover:bg-zinc-800  data-[state=open]:text-white flex items-start justify-between gap-2 data-[state=open]:focus:bg-transparent data-[state=open]:bg-transparent focus:bg-transparent",
     {
       variants: {
         active: {
-          true: 'bg-zinc-800 text-zinc-400 bg-transparent ',
-          false: 'text-zinc-400 bg-transparent',
+          true: "bg-zinc-800 text-zinc-400 bg-transparent ",
+          false: "text-zinc-400 bg-transparent",
         },
       },
       defaultVariants: {
@@ -119,13 +118,13 @@ const DesktopNav = () => {
   return (
     <NavigationMenu viewport={false} className="ml-6 md:hidden lg:block">
       <NavigationMenuList>
-        {navigation.map(item => (
+        {navigation.map((item) => (
           <NavigationMenuItem key={item.title}>
             <Link
               to={item.href!}
               className={cn(
                 navItemStyle({
-                  active: location.pathname === (item.href ?? ''),
+                  active: location.pathname === (item.href ?? ""),
                 })
               )}
             >
@@ -140,14 +139,15 @@ const DesktopNav = () => {
 
 export default function Header() {
   useUserProfile();
-  const { isMobile } = useResponsive();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   return (
-    <header className="supports-[backdrop-filter]:bg-bg-zinc-950 sticky top-0 z-50 w-full border-b border-zinc-800 bg-zinc-950 p-3 backdrop-blur">
+    <header className="supports-[backdrop-filter]:bg-bg-zinc-950 sticky top-0 z-50 w-full border-b border-zinc-800 bg-zinc-500 p-3 backdrop-blur">
       <div className="flex w-full items-center justify-between">
         <div className="flex items-center gap-3">
           <Logo />
-          {!isMobile && <DesktopNav />}
+          <div className="hidden md:block">
+            <DesktopNav />
+          </div>
         </div>
 
         <div className="flex items-center justify-between gap-2">

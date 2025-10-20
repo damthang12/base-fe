@@ -1,4 +1,4 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @tailwind utilities;
 @plugin "tailwindcss-animate";
@@ -123,21 +123,21 @@ button {
 }
 
 @font-face {
-  font-family: 'Acromono';
-  src: url('/fonts/acromono.otf') format('opentype');
+  font-family: "Acromono";
+  src: url("/fonts/acromono.otf") format("opentype");
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'Rinter';
-  src: url('/fonts/Rinter.otf') format('opentype');
+  font-family: "Rinter";
+  src: url("/fonts/Rinter.otf") format("opentype");
   font-weight: normal;
   font-style: normal;
 }
 
 .font-acromono {
-  font-family: 'Acromono', sans-serif;
+  font-family: "Acromono", sans-serif;
 }
 
 @layer base {
@@ -146,8 +146,8 @@ button {
   }
 
   body {
-    @apply text-foreground bg-zinc-950;
-    font-family: 'Rinter', sans-serif;
+    font-family: "Rinter", sans-serif;
+    background-color: white;
   }
 }
 

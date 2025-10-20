@@ -1,14 +1,15 @@
-import { useEffect, useState } from 'react';
-import { useAppKitAccount } from '@reown/appkit/react';
-import { useMutation } from '@tanstack/react-query';
-import { Address } from 'viem';
-import { useSignMessage } from 'wagmi';
-import { useSearchParams } from 'react-router';
+import { useEffect, useState } from "react";
+import { useAppKitAccount } from "@reown/appkit/react";
+import { useMutation } from "@tanstack/react-query";
+import { Address } from "viem";
+import { useSignMessage } from "wagmi";
+import { useSearchParams } from "react-router";
 
-import config from '@/config';
-import { useAuthStore } from '@/store/useAuthStore';
-import { queryClient } from '@/config/wagmi';
-import { UserProfile } from '@/types/global';
+import config from "@/config";
+import { useAuthStore } from "@/store/useAuthStore";
+import { queryClient } from "@/config/wagmi";
+import { UserProfile } from "@/types/global";
+import { apiGet, apiPost } from "@/api/apiClient";
 
 export const useAuth = () => {
   const params = useSearchParams();
@@ -24,18 +25,18 @@ export const useAuth = () => {
   } = useAuthStore();
   const { signMessageAsync } = useSignMessage();
   const { address, isConnected } = useAppKitAccount();
-  const [refCode, setRefCode] = useState('');
+  const [refCode, setRefCode] = useState("");
 
   useEffect(() => {
     const [searchParams] = params;
-    const ref = searchParams.get('ref');
-    setRefCode(ref || '');
+    const ref = searchParams.get("ref");
+    setRefCode(ref || "");
   }, [params]);
 
   const { mutateAsync, isPending: isLoggingIn } = useMutation({
     mutationFn: async () => {
       if (!isConnected) {
-        throw new Error('User is not connected');
+        throw new Error("User is not connected");
       }
 
       const requestedAt = Math.floor(Date.now() / 1000);
@@ -46,30 +47,16 @@ export const useAuth = () => {
         account: address as Address,
       });
 
-      const res = await fetch(`${config.API_BASE_URL}/auth`, {
-        method: 'POST',
-        body: JSON.stringify({
-          request_by: address?.toLowerCase(),
-          signature,
-          ref_by: refCode,
-          request_at: requestedAt,
-        }),
-        headers: {
-          'Content-Type': 'application/json',
-        },
+      const res = await apiPost(`${config.API_BASE_URL}/auth`, {
+        request_by: address?.toLowerCase(),
+        signature,
+        ref_by: refCode,
+        request_at: requestedAt,
       });
 
       const rsJson = await res.json();
       const { token, refresh_token, expired_at } = rsJson.data;
-
-      const resProfile = await fetch(`${config.API_BASE_URL}/api/v1/profile`, {
-        method: 'GET',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`,
-        },
-      });
-
+      const resProfile = await apiGet(`${config.API_BASE_URL}/api/v1/profile`);
       const rsJsonProfile = await resProfile.json();
       const profile: UserProfile = {
         id: rsJsonProfile.data.id,
@@ -92,7 +79,7 @@ export const useAuth = () => {
             rsJsonProfile.data.stats?.is_completed_tutorial || false,
         },
       };
-      queryClient.setQueryData(['user-profile', address], profile);
+      queryClient.setQueryData(["user-profile", address], profile);
 
       setToken(token);
       setRefreshToken(refresh_token);
@@ -105,14 +92,8 @@ export const useAuth = () => {
   const { mutateAsync: refreshNewToken, error: refreshNewTokenError } =
     useMutation({
       mutationFn: async () => {
-        const res = await fetch(`${config.API_BASE_URL}/auth/refresh`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            refresh_token: refreshToken,
-          }),
+        const res = await apiPost(`${config.API_BASE_URL}/auth/refresh`, {
+          refresh_token: refreshToken,
         });
 
         const rsJson = await res.json();
